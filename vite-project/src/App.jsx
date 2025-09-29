@@ -1,35 +1,95 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import {useState} from 'react';
+import "./App.css"
 
-function App() {
-  const [count, setCount] = useState(0)
+function Calculator(){
+    const [evalString,setEvalString] = useState("0")
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    const updateEvalString = (content) =>{
+        if(evalString !== "Syntax Error!"){
+            setEvalString(evalString + content)
+        }
+        //else if(evalString === "0"){
+        //    setEvalString(evalString.slice(1))
+        //}
+        else{
+            setEvalString("" + content)
+        }
+    }
+
+    const evaluate = () => {
+        try{
+            let sanitized = evalString.replace(/\b0+(\d+)/g, "$1");
+            if (sanitized === "0") {
+            setEvalString("0");
+            return;
+            }
+            const resultString = eval(sanitized);
+            setEvalString(resultString.toString());
+        }
+        catch(e){
+            if(e instanceof SyntaxError){
+                setEvalString("Syntax Error!")
+            }
+        }
+    }
+
+    const clear = () =>{
+        setEvalString("0")
+    }
+
+    return(
+        <div className = "container-fluid">
+            <p id = "evalString">{evalString}</p>
+            <button 
+            className = "btn1"
+            onClick = {()=> {updateEvalString("1")}}>1</button>
+            <button 
+            className = "btn2"
+            onClick = {()=> {updateEvalString("2")}}>2</button>
+            <button 
+            className = "btn3"
+            onClick = {()=> {updateEvalString("3")}}>3</button>
+            <button 
+            className = "btn4"
+            onClick = {()=> {updateEvalString("4")}}>4</button>
+            <button 
+            className = "btn5"
+            onClick = {()=> {updateEvalString("5")}}>5</button>
+            <button 
+            className = "btn6"
+            onClick = {()=> {updateEvalString("6")}}>6</button>
+            <button 
+            className = "btn7"
+            onClick = {()=> {updateEvalString("7")}}>7</button>
+            <button 
+            className = "btn8"
+            onClick = {()=> {updateEvalString("8")}}>8</button>
+            <button 
+            className = "btn9"
+            onClick = {()=> {updateEvalString("9")}}>9</button>
+            <button 
+            className = "btn0"
+            onClick = {()=> {updateEvalString("0")}}>0</button>
+            <button 
+            className = "plus"
+            onClick = {()=> {updateEvalString("+")}}>+</button>
+            <button 
+            className = "subtract"
+            onClick = {()=> {updateEvalString("-")}}>-</button>
+            <button 
+            className = "multiply"
+            onClick = {()=> {updateEvalString("*")}}>*</button>
+            <button 
+            className = "divide"
+            onClick = {()=> {updateEvalString("/")}}>/</button>
+            <button
+            className = "equal"
+            onClick = {evaluate}>=</button>
+            <button
+            className = "clear"
+            onClick = {clear}>Clear</button>
+        </div>
+    )
 }
 
-export default App
+export default Calculator

@@ -1,42 +1,98 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+body{
+    background-color: hsla(0, 0%, 0%, 0.712);
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height:100vh;
 }
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.container-fluid{
+    padding:20px;
+    align-self:center;
+    display:grid;
+    background-color: white;
+    grid-template-columns: repeat(4, 80px);  /* 4 columns */
+    grid-template-rows: auto repeat(4, 80px);
+    justify-content: center;
+    align-items: center;
+    gap:10px;
+    border-radius:20px;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+p{
+    grid-column: span 4;
+    text-align: right;
+    background:black;
+    color:white;
+    height:50px;
+    padding-right:10px;
+    padding-top:10px;
+    padding-bottom:10px;
+    font-size:50px;
+    border-radius: 20px;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+button {
+  height:50px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 5px;
+  background: hsla(0, 0%, 0%, 0.377);
+  cursor: pointer;
 }
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+button:active{
+    background-color: hsla(0, 0%, 0%, 0.685);
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.btn1{
+    grid-row:2;
+    grid-column:1;
 }
-
-.card {
-  padding: 2em;
+.btn2{
+    grid-row:2;
+    grid-column:2;
 }
-
-.read-the-docs {
-  color: #888;
+.btn3{
+    grid-row:2;
+    grid-column:3;
+}
+.btn4{
+    grid-row:3;
+    grid-column:1;
+}
+.btn5{
+    grid-row:3;
+    grid-column:2;
+}
+.btn6{
+    grid-row:3;
+    grid-column:3;
+}
+.btn7{
+    grid-row:4;
+    grid-column:1;
+}
+.btn8{
+    grid-row:4;
+    grid-column:2;
+}
+.btn9{
+    grid-row:4;
+    grid-column:3;
+}
+.btn0{
+    grid-row:5;
+    grid-column:1;
+}
+.plus{
+    grid-row:2;
+    grid-column: 4;
+}
+.subtract{
+    grid-row:3;
+    grid-column: 4;
+}
+.multiply{
+    grid-row:4;
+    grid-column: 4;
+}
+.divide{
+    grid-row:5;
+    grid-column: 4;
 }
